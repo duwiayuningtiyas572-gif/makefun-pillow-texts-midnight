@@ -1,36 +1,38 @@
 #!/usr/bin/env python3
-"""Write the one-line entry to the make.fun output directory.
+"""Plastic Sheet Saturday.
 
-Entry: Plastic Sheet Saturday (116 characters, gate 1-140).
+A midnight text from a pillow that endured 41 flips to its cool
+side and finally exported the evidence to the sleeper's mother.
+She arrives Saturday carrying a plastic sheet, and that verdict
+lands on the final word of the entry line below.
 """
-import os
-from pathlib import Path
 
-ENTRY = (
+import os
+
+LINE = (
     "After 41 flips to my cool side, I sent your mother tonight's "
     "drool photo; she arrives Saturday with a plastic sheet."
 )
 
 
-def output_path() -> Path:
-    env = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env:
-        return Path(env) / "entry.txt"
-    fallback = Path("/output/entry.txt")
-    try:
-        fallback.parent.mkdir(parents=True, exist_ok=True)
-        if os.access(fallback.parent, os.W_OK):
-            return fallback
-    except OSError:
-        pass
-    return Path("./output/entry.txt")
+def destination():
+    chosen = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if chosen:
+        return os.path.join(chosen, "entry.txt")
+    if os.path.isdir("/output") and os.access("/output", os.W_OK):
+        return "/output/entry.txt"
+    return os.path.join("output", "entry.txt")
 
 
-def main() -> None:
-    path = output_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(ENTRY + "\n", encoding="utf-8")
+def emit():
+    target = destination()
+    folder = os.path.dirname(target)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    # The pillow sends its evidence and rests its case.
+    emit()
