@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Write the one-line entry to the make.fun output directory."""
+"""Write the one-line entry to the make.fun output directory.
+
+Entry: Plastic Sheet Saturday (116 characters, gate 1-140).
+"""
 import os
 from pathlib import Path
 
